@@ -5,10 +5,10 @@ import { addIcons } from 'ionicons';
 import { chevronForward, locationOutline, moonOutline, sunnyOutline } from 'ionicons/icons';
 import { NAKSHATRA_NAMES } from '../i18n/astro-names';
 import { I18nService } from '../i18n/i18n.service';
-import { Limb } from './panchang-calc';
+import { Limb, Panchang } from './panchang-calc';
 import { dateText, isLaterDay, timeText } from './panchang-format';
 import { PanchangPlaceService } from './panchang-place.service';
-import { PANCHANG_TEXT, tithiText } from './panchang-text';
+import { LUNAR_MONTH_NAMES, PAKSHA_NAMES, PANCHANG_TEXT, rituText, samvatsaraText, tithiText } from './panchang-text';
 
 /** Home screen card: today's tithi, nakshatra, Rahu Kalam, sunrise / sunset at the customer's place. */
 @Component({
@@ -19,7 +19,8 @@ import { PANCHANG_TEXT, tithiText } from './panchang-text';
     <a class="pc" routerLink="/panchang" [attr.aria-label]="tx().full">
       <div class="pc-top">
         <span class="pc-head"><b class="ad-head pc-title">{{ tx().title }}</b>
-          <span class="pc-date">{{ today() }}</span></span>
+          <span class="pc-date">{{ today() }}</span>
+          @if (p(); as d) { <span class="pc-year">{{ yearLine(d) }}</span> }</span>
         <span class="pc-place"><ion-icon name="location-outline" aria-hidden="true"></ion-icon>
           {{ places.place()?.name || (places.finding() ? tx().finding : '…') }}</span>
       </div>
@@ -47,6 +48,7 @@ import { PANCHANG_TEXT, tithiText } from './panchang-text';
       .pc-head { display: flex; flex-direction: column; gap: 2px; }
       .pc-title { font-size: 16px; color: var(--ion-color-primary); }
       .pc-date { font-size: 13px; font-weight: 600; color: var(--ion-text-color); }
+      .pc-year { font-size: 12px; color: var(--ion-color-medium); }
       .pc-place { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; color: var(--ion-color-medium); }
       .pc-grid { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; font-size: 14px; }
       .pc-k { color: var(--ion-color-medium); }
@@ -76,6 +78,13 @@ export class PanchangCardComponent implements OnInit {
   /** "Tuesday, 1 December 2026" in the app language. */
   today(): string {
     return dateText(this.p()?.date ?? new Date(), this.i18n.lang());
+  }
+
+  /** "Parabhava Samvatsaram · Hemanta Ritu · Kartika · Krishna" (year, season, lunar month, paksha). */
+  yearLine(d: Panchang): string {
+    const lang = this.i18n.lang();
+    const month = (d.adhika ? this.tx().adhika + ' ' : '') + LUNAR_MONTH_NAMES[lang][d.month];
+    return `${samvatsaraText(d.samvatsara, lang)} · ${rituText(d.ritu, lang)} · ${month} · ${PAKSHA_NAMES[lang][d.paksha]}`;
   }
 
   time(d: Date | null): string {

@@ -6,10 +6,10 @@ import { chevronBack, chevronForward } from 'ionicons/icons';
 import { LangButtonComponent } from '../i18n/lang-button.component';
 import { I18nService } from '../i18n/i18n.service';
 import { LangCode, NAKSHATRA_NAMES, RASI_NAMES } from '../i18n/astro-names';
-import { DayMark, dayMark } from './panchang-calc';
+import { DayMark, dayMark, panchang } from './panchang-calc';
 import { PanchangPlacePickerComponent } from './panchang-place-picker.component';
 import { PanchangPlaceService } from './panchang-place.service';
-import { PANCHANG_TEXT, TITHI_NAMES } from './panchang-text';
+import { LUNAR_MONTH_NAMES, PANCHANG_TEXT, TITHI_NAMES, rituText, samvatsaraText } from './panchang-text';
 
 const LOCALE: Record<LangCode, string> = { en: 'en-IN', hi: 'hi-IN', ta: 'ta-IN', te: 'te-IN', ml: 'ml-IN' };
 
@@ -47,6 +47,7 @@ const LOCALE: Record<LangCode, string> = { en: 'en-IN', hi: 'hi-IN', ta: 'ta-IN'
           <button type="button" class="nav-btn" (click)="move(-1)" [attr.aria-label]="tx().prev"><ion-icon name="chevron-back" aria-hidden="true"></ion-icon></button>
           <div class="m-mid">
             <b class="ad-head">{{ monthTitle() }}</b>
+            @if (yearInfo(); as y) { <span class="yr">{{ y.year }}</span><span class="lm">{{ y.months }}</span> }
             @if (!isThisMonth()) { <button type="button" class="link" (click)="goToday()">{{ tx().today }}</button> }
           </div>
           <button type="button" class="nav-btn" (click)="move(1)" [attr.aria-label]="tx().next"><ion-icon name="chevron-forward" aria-hidden="true"></ion-icon></button>
@@ -78,6 +79,8 @@ const LOCALE: Record<LangCode, string> = { en: 'en-IN', hi: 'hi-IN', ta: 'ta-IN'
       .month-nav { display: flex; align-items: center; gap: 8px; }
       .m-mid { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; }
       .m-mid b { font-size: 18px; color: var(--ion-color-primary); }
+      .yr { font-size: 14px; font-weight: 700; color: var(--ion-text-color); text-align: center; }
+      .lm { font-size: 12.5px; color: var(--ion-color-medium); text-align: center; }
       .nav-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--ad-line); background: var(--ad-card, var(--ion-card-background)); color: var(--ion-color-primary);
         font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
       .link { border: 0; background: none; padding: 0; color: var(--ion-color-primary); font: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; cursor: pointer; }
@@ -119,6 +122,20 @@ export class PanchangCalendarPage implements OnInit {
     const out: DayMark[] = [];
     for (let d = 1; d <= n; d++) out.push(dayMark(new Date(m.getFullYear(), m.getMonth(), d), pl.lat, pl.lon));
     return out;
+  });
+  /** Year name (Samvatsaram) and lunar months of the month shown, e.g. "Parabhava Samvatsaram", "Kartika – Margashira". */
+  readonly yearInfo = computed(() => {
+    const pl = this.places.place();
+    if (!pl) return null;
+    const lang = this.lang();
+    const m = this.month();
+    const a = panchang(m, pl.lat, pl.lon);
+    const b = panchang(new Date(m.getFullYear(), m.getMonth() + 1, 0), pl.lat, pl.lon);
+    const year = a.samvatsara === b.samvatsara ? samvatsaraText(a.samvatsara, lang) : `${samvatsaraText(a.samvatsara, lang)} → ${samvatsaraText(b.samvatsara, lang)}`;
+    const mName = (x: typeof a) => (x.adhika ? this.tx().adhika + ' ' : '') + LUNAR_MONTH_NAMES[lang][x.month];
+    const months = a.month === b.month && a.adhika === b.adhika ? mName(a) : `${mName(a)} – ${mName(b)}`;
+    const ritu = a.ritu === b.ritu ? rituText(a.ritu, lang) : `${rituText(a.ritu, lang)} – ${rituText(b.ritu, lang)}`;
+    return { year: `${year} · ${ritu}`, months };
   });
   readonly blanks = computed(() => new Array(this.month().getDay()).fill(0));
   readonly monthTitle = computed(() => this.month().toLocaleDateString(LOCALE[this.lang()], { month: 'long', year: 'numeric' }));

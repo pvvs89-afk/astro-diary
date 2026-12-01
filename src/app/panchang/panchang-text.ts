@@ -327,3 +327,16 @@ export function tithiText(t: number, lang: LangCode): string {
   if (t === 29) return TITHI_NAMES[lang][15];
   return PAKSHA_NAMES[lang][t < 15 ? 0 : 1] + ' ' + TITHI_NAMES[lang][t % 15];
 }
+
+/** "Parabhava Samvatsaram" / "పరాభవ నామ సంవత్సరం" for year 0-59. */
+export function samvatsaraText(i: number, lang: LangCode): string {
+  const n = SAMVATSARA_NAMES[lang][i];
+  const fmt: Record<LangCode, string> = { en: '{n} Samvatsaram', hi: '{n} संवत्सर', ta: '{n} வருடம்', te: '{n} నామ సంవత్సరం', ml: '{n} സംവത്സരം' };
+  return fmt[lang].replace('{n}', n);
+}
+
+/** "Hemanta Ritu" / "హేమంత ఋతువు" for season 0-5. */
+export function rituText(i: number, lang: LangCode): string {
+  const fmt: Record<LangCode, string> = { en: '{n} Ritu', hi: '{n} ऋतु', ta: '{n} ருது', te: '{n} ఋతువు', ml: '{n} ഋതു' };
+  return fmt[lang].replace('{n}', RITU_NAMES[lang][i]);
+}
