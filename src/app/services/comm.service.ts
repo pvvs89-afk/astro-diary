@@ -44,6 +44,8 @@ export interface ReviewSummary {
   rating: number;
   count: number;
   mine: { rating: number; comment: string } | null;
+  /** This customer has chatted with or called the astrologer (may review). */
+  can_review?: boolean;
   items: { rating: number; comment: string; name: string; created: string }[];
 }
 

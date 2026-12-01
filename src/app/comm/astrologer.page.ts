@@ -80,7 +80,17 @@ import { COMM_TEXT } from './comm-text';
           <!-- Reviews -->
           <section class="block">
             <h3>{{ st().reviews }} @if (rev()?.count) { <small class="muted">({{ rev()!.count }})</small> }</h3>
-            <form class="rate" (submit)="$event.preventDefault(); saveReview()">
+@if (rev() && rev()!.can_review === false) {
+              <!-- Not one of "My astrologers": explain, with the button to add them -->
+              <div class="rate-locked" role="note">
+                <span class="rl-stars" aria-hidden="true">☆☆☆☆☆</span>
+                <p>{{ st().need_fav }}</p>
+                <div class="rate-actions">
+                  <button type="button" class="btn chat small" [disabled]="busy()" (click)="toggleFav()"><ion-icon name="heart" aria-hidden="true"></ion-icon> {{ st().fav_add }}</button>
+                </div>
+              </div>
+            } @else {
+                        <form class="rate" (submit)="$event.preventDefault(); saveReview()">
               <span class="lbl">{{ st().your_rating }}</span>
               <span class="pick" role="radiogroup" [attr.aria-label]="st().your_rating">
                 @for (n of [1, 2, 3, 4, 5]; track n) {
@@ -96,6 +106,7 @@ import { COMM_TEXT } from './comm-text';
               </div>
               @if (rateMsg()) { <p class="hint" role="status">{{ rateMsg() }}</p> }
             </form>
+            }
             <ul class="reviews">
               @for (r of rev()?.items ?? []; track $index) {
                 <li>
@@ -133,6 +144,10 @@ import { COMM_TEXT } from './comm-text';
         border: 1px solid var(--ion-color-step-200, #ccc); background: var(--ion-background-color); color: var(--ion-text-color); font: inherit; font-size: 13px; font-weight: 600; }
       .fav ion-icon { font-size: 18px; color: var(--ion-color-medium); }
       .fav.on ion-icon { color: #e24b4a; }
+      .rate-locked { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 14px 12px; margin-bottom: 12px;
+        border-radius: 12px; border: 1px dashed rgba(var(--ion-color-primary-rgb), 0.45); background: rgba(var(--ion-color-primary-rgb), 0.06); }
+      .rate-locked p { margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--ion-text-color); }
+      .rl-stars { font-size: 22px; letter-spacing: 3px; color: #E0A100; }
       .rate { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: var(--ion-color-light); margin-bottom: 12px; }
       .lbl { font-size: 13px; font-weight: 600; }
       .pick { display: flex; gap: 4px; }
@@ -232,7 +247,12 @@ export class AstrologerPage implements OnInit {
       await this.loadReviews();
     } catch (e) {
       const code = (e as { response?: { code?: string } })?.response?.code;
-      this.rateMsg.set(code === 'need_chat' ? this.st().need_chat : this.i18n.err(e));
+      if (code === 'need_fav' || code === 'need_chat') {
+        // Show the "add to favourites first" box with its button instead of the form.
+        this.rev.update((r) => (r ? { ...r, can_review: false } : r));
+      } else {
+        this.rateMsg.set(this.i18n.err(e));
+      }
     } finally {
       this.saving.set(false);
     }
@@ -257,6 +277,8 @@ export class AstrologerPage implements OnInit {
     this.error.set('');
     try {
       await this.comm.setMine(this.id, !x['mine']);
+      // Whether the customer may review depends on "My astrologers".
+      await this.loadReviews();
     } catch (e) {
       this.error.set(this.i18n.err(e));
     } finally {

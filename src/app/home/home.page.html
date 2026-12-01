@@ -25,6 +25,7 @@
         @for (p of plans(); track p.id) {
           <ion-item>
             <ion-label class="ion-text-wrap">
+              @if (p.personal) { <span class="for-you">✨ {{ t('plan_for_you') }}</span> }
               <h2>{{ p.name }}</h2>
               <p>{{ p.description || t('months_count', { n: p.duration_months }) }}</p>
             </ion-label>

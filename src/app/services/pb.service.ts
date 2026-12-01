@@ -54,6 +54,8 @@ export interface PlanOffer {
   duration_months: number;
   price: number;
   currency: string;
+  /** Made just for this customer by Astro Diary (shown first). */
+  personal?: boolean;
 }
 
 export interface KundliState {

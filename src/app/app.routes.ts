@@ -39,6 +39,16 @@ export const routes: Routes = [
     loadComponent: () => import('./tarabalam/tarabalam.page').then((m) => m.TarabalamPage),
   },
   {
+    path: 'panchang-calendar',
+    canActivate: [authGuard],
+    loadComponent: () => import('./panchang/panchang-calendar.page').then((m) => m.PanchangCalendarPage),
+  },
+  {
+    path: 'panchang',
+    canActivate: [authGuard],
+    loadComponent: () => import('./panchang/panchang.page').then((m) => m.PanchangPage),
+  },
+  {
     path: 'main',
     canActivate: [authGuard],
     loadComponent: () => import('./start/start.page').then((m) => m.StartPage),

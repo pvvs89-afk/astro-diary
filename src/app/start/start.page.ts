@@ -29,6 +29,7 @@ import {
   sparkles,
   warning,
   close,
+  calendarOutline,
 } from 'ionicons/icons';
 import { RecordModel } from 'pocketbase';
 import { NAKSHATRA_NAMES } from '../i18n/astro-names';
@@ -43,6 +44,8 @@ import { TARA_TEXT } from '../tarabalam/tara-text';
 import { SKILL_NAMES, START_TEXT, fillText } from './start-text';
 import { NOTIFY_KIND_CSS, NOTIFY_KIND_NAMES, notifyKind } from '../notify/notify-kinds';
 import { NOTIFY_TEXT } from '../notify/notify-text';
+import { PanchangCardComponent } from '../panchang/panchang-card.component';
+import { PANCHANG_TEXT } from '../panchang/panchang-text';
 
 /**
  * Home: greeting, today's star strength, quick actions, astrologers online now,
@@ -51,7 +54,7 @@ import { NOTIFY_TEXT } from '../notify/notify-text';
 @Component({
   selector: 'app-start',
   standalone: true,
-  imports: [RouterLink, IonHeader, IonToolbar, IonButtons, IonMenuButton, IonSpinner, IonContent, IonIcon, LangButtonComponent],
+  imports: [RouterLink, IonHeader, IonToolbar, IonButtons, IonMenuButton, IonSpinner, IonContent, IonIcon, LangButtonComponent, PanchangCardComponent],
   template: `
     <ion-header class="ion-no-border">
       <ion-toolbar class="home-bar">
@@ -62,6 +65,9 @@ import { NOTIFY_TEXT } from '../notify/notify-text';
         </div>
         <ion-buttons slot="end">
           <a routerLink="/wallet" class="chip" [attr.aria-label]="tx().wallet + ': ₹0'"><ion-icon name="wallet" aria-hidden="true"></ion-icon> ₹0</a>
+          <a routerLink="/panchang-calendar" class="bell" [attr.aria-label]="pt().cal_title" [title]="pt().cal_title">
+            <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+          </a>
           <a routerLink="/notifications" class="bell" [attr.aria-label]="'Notifications' + (notify.unread() ? ': ' + notify.unread() : '')">
             <ion-icon [name]="notify.unread() ? 'notifications' : 'notifications-outline'" aria-hidden="true"></ion-icon>
             @if (notify.unread()) { <span class="bell-dot">{{ notify.unread() }}</span> }
@@ -93,6 +99,9 @@ import { NOTIFY_TEXT } from '../notify/notify-text';
             }
           </div>
         }
+        <!-- Today's Panchangam (first on Home) at the customer's place (worked out in the app, free) -->
+        <app-panchang-card></app-panchang-card>
+
         <!-- Today -->
         <section class="hero" [attr.data-r]="today()?.result" aria-labelledby="today-h">
           <div class="hero-top">
@@ -301,6 +310,7 @@ export class StartPage implements OnInit {
   readonly t = this.i18n.t;
   readonly tx = computed(() => START_TEXT[this.i18n.lang()]);
   readonly nx = computed(() => NOTIFY_TEXT[this.i18n.lang()]);
+  readonly pt = computed(() => PANCHANG_TEXT[this.i18n.lang()]);
   private router = inject(Router);
   readonly tt = computed(() => TARA_TEXT[this.i18n.lang()]);
   readonly fill = fillText;
@@ -330,7 +340,7 @@ export class StartPage implements OnInit {
   });
 
   constructor() {
-    addIcons({ call, chatbubbles, chevronForward, heart, notifications, notificationsOutline, people, planet, star, wallet, alarm, alertCircle, checkmarkCircle, informationCircle, pricetag, sparkles, warning, close });
+    addIcons({ call, chatbubbles, chevronForward, heart, notifications, notificationsOutline, people, planet, star, wallet, alarm, alertCircle, checkmarkCircle, informationCircle, pricetag, sparkles, warning, close, calendarOutline });
   }
 
   async ngOnInit(): Promise<void> {

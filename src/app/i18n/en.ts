@@ -74,6 +74,7 @@ export const en = {
   change_birth: 'Change birth details',
   plans: 'Subscription plans',
   no_plans: 'No plans available yet.',
+  plan_for_you: 'Just for you',
   months_count: '{n} month(s)',
   payments_soon: 'Payments coming soon',
 

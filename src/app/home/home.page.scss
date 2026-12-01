@@ -33,3 +33,15 @@ ion-card.service {
     margin-top: auto;
   }
 }
+
+/* Plan made just for this customer */
+.for-you {
+  display: inline-block;
+  margin-bottom: 3px;
+  padding: 1px 9px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ion-color-primary-contrast);
+  background: var(--ion-color-primary);
+}

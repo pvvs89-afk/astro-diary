@@ -72,6 +72,7 @@ export const dict: Dict = {
   change_birth: 'பிறப்பு விவரங்களை மாற்று',
   plans: 'சந்தா திட்டங்கள்',
   no_plans: 'இன்னும் திட்டங்கள் எதுவும் இல்லை.',
+  plan_for_you: 'உங்களுக்காக மட்டும்',
   months_count: '{n} மாதம்',
   payments_soon: 'பணம் செலுத்தும் வசதி விரைவில் வரும்',
 

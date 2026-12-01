@@ -38,10 +38,13 @@ import {
   notificationsOutline,
   chatbubbles,
   walletOutline,
+  calendarOutline,
+  calendarNumberOutline,
 } from 'ionicons/icons';
 import { NotifyService } from './services/notify.service';
 import { NOTIFY_TEXT } from './notify/notify-text';
 import { NotifyPopupComponent } from './notify/notify-popup.component';
+import { PANCHANG_TEXT } from './panchang/panchang-text';
 import { START_TEXT } from './start/start-text';
 import { I18nService } from './i18n/i18n.service';
 import { PbService } from './services/pb.service';
@@ -94,6 +97,7 @@ export class AppComponent {
   private notify = inject(NotifyService);
   readonly notifUnread = this.notify.unread;
   readonly nt = computed(() => NOTIFY_TEXT[this.i18n.lang()]);
+  readonly pt = computed(() => PANCHANG_TEXT[this.i18n.lang()]);
   readonly st = computed(() => START_TEXT[this.i18n.lang()]);
   /** Bottom tabs: on when logged in, off on login and inside a chat. */
   readonly tabsOn = signal(false);
@@ -109,7 +113,7 @@ export class AppComponent {
   readonly kundliOpen = signal(true);
 
   constructor() {
-    addIcons({ cardOutline, chevronDownOutline, chevronUpOutline, personOutline, homeOutline, planetOutline, heartOutline, listOutline, createOutline, logOutOutline, personCircleOutline, menuOutline, starOutline, chatbubblesOutline, locationOutline, peopleOutline, notifications, notificationsOutline, chatbubbles, walletOutline });
+    addIcons({ calendarOutline, calendarNumberOutline, cardOutline, chevronDownOutline, chevronUpOutline, personOutline, homeOutline, planetOutline, heartOutline, listOutline, createOutline, logOutOutline, personCircleOutline, menuOutline, starOutline, chatbubblesOutline, locationOutline, peopleOutline, notifications, notificationsOutline, chatbubbles, walletOutline });
     // Unread replies badge: checked when the menu opens and every 2 minutes.
     setInterval(() => this.pbs.isLoggedIn && void this.comm.refreshUnread(), 120_000);
     this.router.events.subscribe((e) => {
