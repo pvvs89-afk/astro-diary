@@ -46,7 +46,7 @@ import { NOTIFY_KIND_CSS, NOTIFY_KIND_NAMES, notifyKind } from './notify-kinds';
           </div>
         }
         @if (loading()) {
-          <div class="center" role="status"><ion-spinner name="crescent" aria-hidden="true"></ion-spinner><span class="sr-only">{{ t('loading') }}</span></div>
+          <div class="page-loading" role="status"><ion-spinner name="crescent" aria-hidden="true"></ion-spinner><span class="sr-only">{{ t('loading') }}</span></div>
         } @else {
           <ul class="list">
             @for (n of items(); track n.id) {
@@ -57,10 +57,19 @@ import { NOTIFY_KIND_CSS, NOTIFY_KIND_NAMES, notifyKind } from './notify-kinds';
                     <span class="meta"><span class="nk-badge">{{ kindName(n) }}</span><small class="when">{{ when(n['created']) }}</small></span>
                     <b class="ttl">{{ n['title'] }}</b>
                     @if (n['body']) { <span class="msg">{{ n['body'] }}</span> }
+                    @if (n['image']) { <img class="pic" [src]="notify.imageUrl(n)" alt="" loading="lazy" /> }
                   </span>
                   @if (n['link']) { <ion-icon class="go" name="chevron-forward" aria-hidden="true"></ion-icon> }
                   @if (!n['read']) { <span class="dot" [attr.aria-label]="tx().n_unread"></span> }
                 </button>
+                @if (n['video'] || notify.youtubeUrl(n)) {
+                  <div class="media">
+                    @if (n['video']) { <video [src]="notify.videoUrl(n)" controls playsinline preload="metadata"></video> }
+                    @if (notify.youtubeUrl(n); as yt) {
+                      <div class="yt"><iframe [src]="yt" title="YouTube video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+                    }
+                  </div>
+                }
               </li>
             } @empty {
               <li class="empty">{{ tx().n_empty }}</li>
@@ -89,6 +98,11 @@ import { NOTIFY_KIND_CSS, NOTIFY_KIND_NAMES, notifyKind } from './notify-kinds';
       .msg { font-size: 13px; line-height: 1.35; color: var(--ion-color-medium); word-break: break-word;
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
       .when { color: var(--ion-color-medium); font-size: 11px; }
+      .media { display: flex; flex-direction: column; gap: 6px; padding: 6px 2px 4px 52px; }
+      .media video { width: 100%; max-height: 240px; border-radius: 10px; background: #000; }
+      .yt { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
+      .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      .pic { display: block; width: 100%; max-height: 180px; object-fit: cover; border-radius: 10px; margin-top: 6px; background: var(--ion-color-step-100, #eee); }
       .go { align-self: center; color: var(--ion-color-medium); font-size: 16px; flex: none; }
       .dot { position: absolute; top: 9px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--k, var(--ion-color-danger)); }
       .empty { color: var(--ion-color-medium); padding: 20px 4px; text-align: center; }

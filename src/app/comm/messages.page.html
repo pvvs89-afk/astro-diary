@@ -90,7 +90,7 @@
     @if (!status().online) { <p class="sys warn">{{ tx().call_offline_note }}</p> }
 
     @if (loading()) {
-      <div class="center" role="status"><ion-spinner name="crescent" aria-hidden="true"></ion-spinner><span class="sr-only">{{ t('loading') }}</span></div>
+      <div class="page-loading" role="status"><ion-spinner name="crescent" aria-hidden="true"></ion-spinner><span class="sr-only">{{ t('loading') }}</span></div>
     } @else {
       <ol class="chat" aria-live="polite" [attr.aria-label]="tx().msg_title">
         @for (m of items(); track m.id; let i = $index) {

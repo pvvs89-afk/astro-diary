@@ -36,7 +36,7 @@ import { COMM_TEXT } from './comm-text';
     <ion-content class="ion-padding">
       <div class="wrap">
         @if (loading()) {
-          <div class="center" role="status"><ion-spinner name="crescent" aria-hidden="true"></ion-spinner></div>
+          <div class="page-loading" role="status"><ion-spinner name="crescent" aria-hidden="true"></ion-spinner></div>
         } @else if (a(); as x) {
           <section class="hero">
             <span class="av-wrap">

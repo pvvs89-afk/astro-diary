@@ -61,7 +61,7 @@ import { IonIcon } from '@ionic/angular';
         @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
 
         @if (loading()) {
-          <div class="center" role="status"><ion-spinner name="crescent" aria-hidden="true"></ion-spinner><span class="sr-only">{{ t('loading') }}</span></div>
+          <div class="page-loading" role="status"><ion-spinner name="crescent" aria-hidden="true"></ion-spinner><span class="sr-only">{{ t('loading') }}</span></div>
         } @else {
           <ul class="grid">
             @for (a of shown(); track a.id) {

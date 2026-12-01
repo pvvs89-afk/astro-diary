@@ -88,8 +88,9 @@ export class LoginPage {
         await this.pbs.register(this.name.trim(), this.fullPhone(), email, this.password, this.country(), this.state.trim().slice(0, 60));
       }
       await this.pbs.login(email, this.password);
-      // Home lets the customer choose: My Kundli or Match Making.
-      await this.router.navigateByUrl('/home', { replaceUrl: true });
+      // After login or registration: the Home screen (today's star, quick actions,
+      // astrologers online, notifications).
+      await this.router.navigateByUrl('/main', { replaceUrl: true });
     } catch (e) {
       await this.show(this.i18n.err(e));
     } finally {

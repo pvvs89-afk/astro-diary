@@ -85,8 +85,19 @@ export class KundliPage implements OnInit {
     return birthText(iso, this.i18n.lang());
   }
 
+  private loadedOnce = false;
+
   async ngOnInit(): Promise<void> {
     await this.load();
+    this.loadedOnce = true;
+  }
+
+  /**
+   * Back on this page (Ionic keeps it open underneath, e.g. after "Enter birth details"
+   * saved the details): load again, so the new details and the kundli show at once.
+   */
+  ionViewWillEnter(): void {
+    if (this.loadedOnce) void this.load();
   }
 
   async load(): Promise<void> {

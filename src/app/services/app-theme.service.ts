@@ -1,10 +1,11 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { PbService } from './pb.service';
 
-export type AppTheme = 'sunrise' | 'cosmic' | 'saffron' | 'pastel' | 'emerald' | 'rose' | 'ocean';
+export type AppTheme = 'sunrise' | 'dawn' | 'cosmic' | 'saffron' | 'pastel' | 'emerald' | 'rose' | 'ocean';
 /** App themes with preview colours (page, card, accent) and the phone's top-bar colour. */
 export const APP_THEMES: { id: AppTheme; swatch: [string, string, string]; bar: string; dark: boolean }[] = [
   { id: 'sunrise', swatch: ['#FFF5EB', '#D9580B', '#FFA62B'], bar: '#D9580B', dark: false },
+  { id: 'dawn', swatch: ['#FFF7F7', '#D7263D', '#F5B700'], bar: '#C1121F', dark: false },
   { id: 'cosmic', swatch: ['#0D0A2B', '#251E63', '#F2C14E'], bar: '#120E36', dark: true },
   { id: 'saffron', swatch: ['#FFF7EC', '#7A1F3D', '#E8641B'], bar: '#7A1F3D', dark: false },
   { id: 'pastel', swatch: ['#F6F2FF', '#6D4AFF', '#FF5C8A'], bar: '#6D4AFF', dark: false },

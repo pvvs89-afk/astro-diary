@@ -270,11 +270,11 @@ export function fillText(text: string, vars: Record<string, string | number>): s
 
 /** App theme names (My Profile) in the 5 app languages. */
 export const THEME_NAMES: Record<LangCode, Record<string, string>> = {
-  en: { sunrise: 'Sunrise Orange', cosmic: 'Cosmic Night', saffron: 'Saffron Sunrise', pastel: 'Celestial Pastel', emerald: 'Emerald Temple', rose: 'Rose Moon', ocean: 'Ocean Zodiac' },
-  hi: { sunrise: 'सूर्योदय नारंगी', cosmic: 'कॉस्मिक नाइट', saffron: 'केसरिया सूर्योदय', pastel: 'आकाशीय पेस्टल', emerald: 'पन्ना मंदिर', rose: 'गुलाबी चाँद', ocean: 'सागर राशि' },
-  ta: { sunrise: 'சூரியோதய ஆரஞ்சு', cosmic: 'காஸ்மிக் இரவு', saffron: 'குங்கும சூரியோதயம்', pastel: 'வான பேஸ்டல்', emerald: 'மரகதக் கோயில்', rose: 'ரோஜா நிலவு', ocean: 'கடல் ராசி' },
-  te: { sunrise: 'సూర్యోదయ నారింజ', cosmic: 'కాస్మిక్ రాత్రి', saffron: 'కుంకుమ సూర్యోదయం', pastel: 'ఆకాశ పాస్టెల్', emerald: 'పచ్చ దేవాలయం', rose: 'గులాబీ చంద్రుడు', ocean: 'సముద్ర రాశి' },
-  ml: { sunrise: 'സൂര്യോദയ ഓറഞ്ച്', cosmic: 'കോസ്മിക് രാത്രി', saffron: 'കുങ്കുമ സൂര്യോദയം', pastel: 'ആകാശ പാസ്റ്റൽ', emerald: 'മരതക ക്ഷേത്രം', rose: 'റോസ് ചന്ദ്രൻ', ocean: 'കടൽ രാശി' },
+  en: { sunrise: 'Sunrise Orange', dawn: 'Ruby Gold', cosmic: 'Cosmic Night', saffron: 'Saffron Sunrise', pastel: 'Celestial Pastel', emerald: 'Emerald Temple', rose: 'Rose Moon', ocean: 'Ocean Zodiac' },
+  hi: { sunrise: 'सूर्योदय नारंगी', dawn: 'रूबी स्वर्ण', cosmic: 'कॉस्मिक नाइट', saffron: 'केसरिया सूर्योदय', pastel: 'आकाशीय पेस्टल', emerald: 'पन्ना मंदिर', rose: 'गुलाबी चाँद', ocean: 'सागर राशि' },
+  ta: { sunrise: 'சூரியோதய ஆரஞ்சு', dawn: 'ரூபி தங்கம்', cosmic: 'காஸ்மிக் இரவு', saffron: 'குங்கும சூரியோதயம்', pastel: 'வான பேஸ்டல்', emerald: 'மரகதக் கோயில்', rose: 'ரோஜா நிலவு', ocean: 'கடல் ராசி' },
+  te: { sunrise: 'సూర్యోదయ నారింజ', dawn: 'రూబీ బంగారం', cosmic: 'కాస్మిక్ రాత్రి', saffron: 'కుంకుమ సూర్యోదయం', pastel: 'ఆకాశ పాస్టెల్', emerald: 'పచ్చ దేవాలయం', rose: 'గులాబీ చంద్రుడు', ocean: 'సముద్ర రాశి' },
+  ml: { sunrise: 'സൂര്യോദയ ഓറഞ്ച്', dawn: 'റൂബി സ്വർണം', cosmic: 'കോസ്മിക് രാത്രി', saffron: 'കുങ്കുമ സൂര്യോദയം', pastel: 'ആകാശ പാസ്റ്റൽ', emerald: 'മരതക ക്ഷേത്രം', rose: 'റോസ് ചന്ദ്രൻ', ocean: 'കടൽ രാശി' },
 };
 
 /** "Reset to default" button under the app theme picker (My Profile). */

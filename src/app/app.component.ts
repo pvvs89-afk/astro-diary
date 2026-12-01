@@ -41,6 +41,7 @@ import {
 } from 'ionicons/icons';
 import { NotifyService } from './services/notify.service';
 import { NOTIFY_TEXT } from './notify/notify-text';
+import { NotifyPopupComponent } from './notify/notify-popup.component';
 import { START_TEXT } from './start/start-text';
 import { I18nService } from './i18n/i18n.service';
 import { PbService } from './services/pb.service';
@@ -72,6 +73,7 @@ import { AppThemeService } from './services/app-theme.service';
     RouterLink,
     RouterLinkActive,
     CallOverlayComponent,
+    NotifyPopupComponent,
   ],
 })
 export class AppComponent {

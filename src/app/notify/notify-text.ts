@@ -9,6 +9,7 @@ const en = {
   n_new: 'New notification',
   n_open: 'Open',
   n_unread: 'Unread',
+  n_close: 'Close',
 };
 export type NotifyKey = keyof typeof en;
 
@@ -22,6 +23,7 @@ export const NOTIFY_TEXT: Record<LangCode, Record<NotifyKey, string>> = {
     n_new: 'नई सूचना',
     n_open: 'खोलें',
     n_unread: 'अपठित',
+    n_close: 'बंद करें',
   },
   ta: {
     n_menu: 'அறிவிப்புகள்',
@@ -31,6 +33,7 @@ export const NOTIFY_TEXT: Record<LangCode, Record<NotifyKey, string>> = {
     n_new: 'புதிய அறிவிப்பு',
     n_open: 'திற',
     n_unread: 'படிக்காதவை',
+    n_close: 'மூடு',
   },
   te: {
     n_menu: 'నోటిఫికేషన్లు',
@@ -40,6 +43,7 @@ export const NOTIFY_TEXT: Record<LangCode, Record<NotifyKey, string>> = {
     n_new: 'కొత్త నోటిఫికేషన్',
     n_open: 'తెరువు',
     n_unread: 'చదవనివి',
+    n_close: 'మూసివేయి',
   },
   ml: {
     n_menu: 'അറിയിപ്പുകൾ',
@@ -49,5 +53,6 @@ export const NOTIFY_TEXT: Record<LangCode, Record<NotifyKey, string>> = {
     n_new: 'പുതിയ അറിയിപ്പ്',
     n_open: 'തുറക്കുക',
     n_unread: 'വായിക്കാത്തവ',
+    n_close: 'അടയ്ക്കുക',
   },
 };

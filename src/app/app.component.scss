@@ -48,6 +48,12 @@
   }
 }
 
+// Side-menu footer: plain page background, so the red Logout shows on every theme
+// (the toolbar colour is red on some themes).
+ion-menu ion-footer ion-toolbar {
+  --background: var(--ion-background-color);
+  --border-color: var(--ad-line);
+}
 .menu-logout {
   --background: transparent;
   font-weight: 600;
