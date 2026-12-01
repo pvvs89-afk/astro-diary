@@ -4,8 +4,8 @@ import { PbService } from './pb.service';
 export type AppTheme = 'sunrise' | 'dawn' | 'cosmic' | 'saffron' | 'pastel' | 'emerald' | 'rose' | 'ocean';
 /** App themes with preview colours (page, card, accent) and the phone's top-bar colour. */
 export const APP_THEMES: { id: AppTheme; swatch: [string, string, string]; bar: string; dark: boolean }[] = [
-  { id: 'sunrise', swatch: ['#FFF5EB', '#D9580B', '#FFA62B'], bar: '#D9580B', dark: false },
   { id: 'dawn', swatch: ['#FFF7F7', '#D7263D', '#F5B700'], bar: '#C1121F', dark: false },
+  { id: 'sunrise', swatch: ['#FFF5EB', '#D9580B', '#FFA62B'], bar: '#D9580B', dark: false },
   { id: 'cosmic', swatch: ['#0D0A2B', '#251E63', '#F2C14E'], bar: '#120E36', dark: true },
   { id: 'saffron', swatch: ['#FFF7EC', '#7A1F3D', '#E8641B'], bar: '#7A1F3D', dark: false },
   { id: 'pastel', swatch: ['#F6F2FF', '#6D4AFF', '#FF5C8A'], bar: '#6D4AFF', dark: false },
@@ -14,15 +14,15 @@ export const APP_THEMES: { id: AppTheme; swatch: [string, string, string]; bar: 
   { id: 'ocean', swatch: ['#EFFAFB', '#0E7C86', '#FF7A59'], bar: '#0E7C86', dark: false },
 ];
 const KEY = 'astro.appTheme';
-/** Theme used when the customer hasn't chosen one, after a reset, and after logout. */
-export const DEFAULT_APP_THEME: AppTheme = 'sunrise';
+/** Theme used when the customer hasn't chosen one, after a reset, and after logout: Ruby Gold. */
+export const DEFAULT_APP_THEME: AppTheme = 'dawn';
 const OLD: Record<string, AppTheme> = { classic: 'cosmic', dark: 'cosmic', lavender: 'pastel' };
 const isAppTheme = (v: unknown): v is AppTheme => APP_THEMES.some((t) => t.id === v);
 /** New theme id for a saved value (older app versions saved other names). */
 const normal = (v: unknown): AppTheme | null => (isAppTheme(v) ? v : typeof v === 'string' && OLD[v] ? OLD[v] : null);
 
 /**
- * Whole-app theme chosen by the customer: Sunrise Orange (default), Cosmic Night, Saffron Sunrise,
+ * Whole-app theme chosen by the customer: Ruby Gold (default), Sunrise Orange, Cosmic Night, Saffron Sunrise,
  * Celestial Pastel, Emerald Temple, Rose Moon or Ocean Zodiac. The phone's dark/light mode is ignored. Saved to the customer's
  * account (and cached on the phone so it shows at once).
  */
@@ -54,7 +54,7 @@ export class AppThemeService {
     await this.pbs.pb.collection('users').authRefresh();
   }
 
-  /** Back to the default theme (Sunrise Orange); the account's choice is cleared. */
+  /** Back to the default theme (Ruby Gold); the account's choice is cleared. */
   async reset(): Promise<void> {
     this.use(DEFAULT_APP_THEME);
     const id = this.pbs.user?.id;

@@ -284,9 +284,9 @@ export const THEME_NAMES: Record<LangCode, Record<string, string>> = {
 
 /** "Reset to default" button under the app theme picker (My Profile). */
 export const THEME_RESET: Record<LangCode, string> = {
-  en: 'Reset to default (Sunrise Orange)',
-  hi: 'डिफ़ॉल्ट पर लौटें (सूर्योदय नारंगी)',
-  ta: 'இயல்புநிலைக்கு மாற்று (சூரியோதய ஆரஞ்சு)',
-  te: 'డిఫాల్ట్‌కు మార్చు (సూర్యోదయ నారింజ)',
-  ml: 'ഡിഫോൾട്ടിലേക്ക് മാറ്റുക (സൂര്യോദയ ഓറഞ്ച്)',
+  en: 'Reset to default (Ruby Gold)',
+  hi: 'डिफ़ॉल्ट पर लौटें (रूबी स्वर्ण)',
+  ta: 'இயல்புநிலைக்கு மாற்று (ரூபி தங்கம்)',
+  te: 'డిఫాల్ట్‌కు మార్చు (రూబీ బంగారం)',
+  ml: 'ഡിഫോൾട്ടിലേക്ക് മാറ്റുക (റൂബി സ്വർണം)',
 };
